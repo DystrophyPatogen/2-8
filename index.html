@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <script src="./login.js"></script>
+    <script src="./sidebar.js"></script>
+    <script src="./chat.js"></script>
+    <script src="./user.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="index-container bg-gray-100 flex justify-center">
+    <div x-data="chatApp()" :class="accessToken ? '' : 'items-center'" class="flex w-full">
+        <!-- Сайдбар кімнат -->
+        <div id="sidebar-container"></div>
+        
+        <!-- Сайдбар користувачів -->
+        <div id="user-container"></div>
+        
+        <!-- Основна область чату -->
+        <div class="chat-area p-4 flex flex-col flex-1">
+            <!-- Логін -->
+            <div id="login-container"></div>
+            
+            <!-- Чат -->
+            <div id="chat-container" class="chat-container flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Завантаження компонентів
+            fetch('./login.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('login-container').innerHTML = html;
+                })
+                .catch(error => console.error('Error loading login:', error));
+
+            fetch('./sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebar-container').innerHTML = html;
+                })
+                .catch(error => console.error('Error loading sidebar:', error));
+
+            fetch('./chat.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chat-container').innerHTML = html;
+                })
+                .catch(error => console.error('Error loading chat:', error));
+
+            fetch('./user.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('user-container').innerHTML = html;
+                })
+                .catch(error => console.error('Error loading user:', error));
+        });
+
+        function chatApp() {
+            return {
+                username: '',
+                password: '',
+                accessToken: '',
+                userId: '',
+                roomId: '',
+                joinRoomId: '',
+                newRoomName: '',
+                newRoomId: '',
+                rooms: [],
+                messages: [],
+                newMessage: '',
+                inviteUser: '',
+                error: '',
+                lastSyncToken: '',
+                roomMembers: [],
+                login,
+                createRoom,
+                fetchRoomsWithNames,
+                joinRoom,
+                inviteUserToRoom,
+                getRoomName,
+                switchRoom,
+                sendMessage,
+                fetchMessages,
+                fetchRoomMembers
+            }
+        }
+    </script>
+</body>
+</html>
